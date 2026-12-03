@@ -69,7 +69,7 @@
 
         <div class="btn-grid">
             <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
-            <button onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
+            <button onclick="buySword","this.text = '2. Magiskt Svärd ()'">2. Köp Magiskt Svärd (-50 Guld)</button>
             <button onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
             
         </div>
@@ -93,8 +93,11 @@
             // Skriv din kod här:
 
             level = level + 1
+            guld = guld + 25
             document.getElementById('charLevel').textContent = level;
-            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level!";
+            document.getElementById('charGold').textContent =  guld;
+            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och fick lite pengar!";
+            
 
         }
 
@@ -112,9 +115,6 @@
             document.getElementById('charGold').textContent = guld;
             document.getElementById('charGear').textContent = "Magist Svärd";
             document.getElementById('statusMsg').textContent = "Du köpte ett Magist Svärd!";
-
-
-
         }
 
         // -------------------------------------------------------------
@@ -130,9 +130,18 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
+
+            level = level * 2
+            guld = guld + 200
+
+            
+            document.getElementById('charLevel').textContent = level;
+            document.getElementById('charGold').textContent =  guld;
+            
             document.getElementById('charTitle').textContent = "Legendarisk Mästare";
+            document.getElementById('charTitle').style.color = "#f1c40f"
             document.getElementById('characterCard').classList.add('legendary')
-            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status!"
+            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status! Din level är dubblad och har blivig belönad med 200 guld!"
 
         }
     </script>
