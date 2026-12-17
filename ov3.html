@@ -68,9 +68,23 @@
         <p id="statusMsg">Klicka på knapparna för att spela!</p>
 
         <div class="btn-grid">
-            <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
-            <button onclick="buySword","this.text = '2. Magiskt Svärd ()'">2. Köp Magiskt Svärd (-50 Guld)</button>
-            <button onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
+        
+
+            <button onclick="levelUp()">
+                1. Gå upp i Level (+1 Level)
+            </button>
+
+            <button onclick="buySword();this.textContent = '2.köpt'">
+                2. Köp Magiskt Svärd (-50 Guld)
+            </button>
+
+            <button id = "legendBtn" onclick="makeLegendary()">
+                3. Bli Legend (Guldram)
+            </button>
+
+             <button onclick="changeName()"> 
+                byt namn
+            </button>
             
         </div>
     </div>
@@ -79,6 +93,7 @@
         // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
         let level = 1;
         let guld = 100;
+        let harSvard = false;
 
         // -------------------------------------------------------------
         // UPPGIFT 1: Funktionen levelUp()
@@ -92,12 +107,39 @@
         function levelUp() {
             // Skriv din kod här:
 
-            level = level + 1
-            guld = guld + 25
+            level = level + 1;
+
+            if (harSvard){
+                guld = guld + 50
+            }
+            
+            else{
+                guld = guld + 25
+            }
             document.getElementById('charLevel').textContent = level;
             document.getElementById('charGold').textContent =  guld;
             document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och fick lite pengar!";
             
+                
+            
+            if (level === 5) {
+                document.getElementById('charTitle').textContent = "noob";
+
+            }
+
+
+            else if (level === 10) {
+                
+                document.getElementById('charTitle').textContent = "legendary;
+
+                }
+
+            else if (level === 20) {
+                
+                document.getElementById('charTitle').textContent = "expert";
+
+}
+            }
 
         }
 
@@ -111,10 +153,20 @@
         // -------------------------------------------------------------
         function buySword() {
             // Skriv din kod här:
-            guld = guld - 50
-            document.getElementById('charGold').textContent = guld;
-            document.getElementById('charGear').textContent = "Magist Svärd";
-            document.getElementById('statusMsg').textContent = "Du köpte ett Magist Svärd!";
+            
+            if (guld >= 50){
+                guld = guld-50;
+                
+                document.getElementById('charGold').textContent = guld;
+                document.getElementById('charGear').textContent = "Magist Svärd";
+                document.getElementById('statusMsg').textContent = "Du köpte ett Magist Svärd!";
+                harSvard = true
+
+            }
+            else {
+                document.getElementById('statusMsg').textContent = "du har inte nog me guld panka anka"
+            }
+
         }
 
         // -------------------------------------------------------------
@@ -131,18 +183,35 @@
         function makeLegendary() {
             // Skriv din kod här:
 
-            level = level * 2
-            guld = guld + 200
+            if (level >= 10 && guld >=300){
+                level = level * 2
+                guld = guld + 200
 
-            
-            document.getElementById('charLevel').textContent = level;
-            document.getElementById('charGold').textContent =  guld;
-            
-            document.getElementById('charTitle').textContent = "Legendarisk Mästare";
-            document.getElementById('charTitle').style.color = "#f1c40f"
-            document.getElementById('characterCard').classList.add('legendary')
-            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status! Din level är dubblad och har blivig belönad med 200 guld!"
+                
+                document.getElementById('charLevel').textContent = level;
+                document.getElementById('charGold').textContent =  guld;
+                
+                document.getElementById('charTitle').textContent = "Legendarisk Mästare";
+                document.getElementById('charTitle').style.color = "#f1c40f"
+                document.getElementById('characterCard').classList.add('legendary')
+                document.getElementById('statusMsg').textContent = "Du har nått legendarisk status! Din level är dubblad och har blivig belönad med 200 guld!"
+                document.getElementById(legendBtn).diabled = true;
+                
+            }
+            else {
+                document.getElementById('statusMsg').textContent = "Du måste vara minst level 10 och har 300 guld"
+            }
+        }
 
+        function changeName() {
+                let hjälte_namn = prompt("vad ska din hjälte heta?")
+
+                if (hjälte_namn !== null && hjälte_namn !== ""){
+                        
+                    document.getElementById('gameTitle').textContent = hjälte_namn;
+                    document.getElementById('statusMsg').textContent = "Hjälten heter nu " + hjälte_namn + "!"
+
+                }
         }
     </script>
 </body>
